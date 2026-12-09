@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-pal="galaxy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tianyu Fang</title>
+<meta name="claude:search" content="A bilingual English and Chinese personal academic homepage of a wireless communications researcher, with pages for home, publications with selected papers and code links, talks and posters, teaching and service, links, and a life page with a travel photo gallery and hobbies (badminton, mahjong, Dota 2). It has a wide galaxy photo banner, a switcher for eight page colours, a portrait and contact block, and rounded glowing pill buttons for navigation. Similar to a simple GitHub Pages researcher website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, friendly scholar's homepage — content first, a little sparkle.
+   IDEA: an observatory notebook under a galaxy.
+   PICTURE: the owner's Sombrero Galaxy photo as a wide banner fading into the page.
+   COLOUR and TYPE: eight switchable page palettes (galaxy default), glow colour per palette; Source Sans 3 + Noto Sans SC.
+   LAYOUT: language and colour controls top right on the banner, nav pills at its foot, then one readable column per page. */
+:root,[data-pal=galaxy]{color-scheme:dark;--bg:#121016;--ink:#ece7f0;--mute:#a9a0b3;--link:#f0c78a;--pill:#1c1822;--rule:#2c2733;--glow:#e8b877}
+[data-pal=night]{color-scheme:dark;--bg:#0f1e2b;--ink:#e4eef4;--mute:#9fb2bf;--link:#8fd0ff;--pill:#16293a;--rule:#22384a;--glow:#64c9ff}
+[data-pal=teal]{color-scheme:dark;--bg:#0f363c;--ink:#e4f3f1;--mute:#a3c6c2;--link:#9fe7dc;--pill:#154850;--rule:#23585e;--glow:#5fd3c4}
+[data-pal=ice]{color-scheme:light;--bg:#eef5f8;--ink:#14222e;--mute:#5a6b78;--link:#0b3a99;--pill:#fff;--rule:#d3e2ea;--glow:#64c9ff}
+[data-pal=sea]{color-scheme:light;--bg:#e7f3f0;--ink:#12302c;--mute:#4f6b66;--link:#0d5c63;--pill:#fff;--rule:#cde2dc;--glow:#4cc9b8}
+[data-pal=lavender]{color-scheme:light;--bg:#f1eff8;--ink:#221d3a;--mute:#625c7a;--link:#4a3aa8;--pill:#fff;--rule:#dcd8ec;--glow:#a596f0}
+[data-pal=sand]{color-scheme:light;--bg:#f6f1e8;--ink:#2a2118;--mute:#6d5f50;--link:#7a3d14;--pill:#fffdf8;--rule:#e6dccb;--glow:#e0a35a}
+[data-pal=white]{color-scheme:light;--bg:#fff;--ink:#14222e;--mute:#5a6b78;--link:#0b3a99;--pill:#fff;--rule:#dfe9ef;--glow:#64c9ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none;transition:color .3s,text-shadow .3s}
+body{transition:background-color .4s,color .4s}
+a:hover,a:focus-visible{color:var(--glow);text-shadow:-4px 2px 14px var(--glow)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+:root[data-lang=en] [lang=zh],:root[data-lang=zh] [lang=en]{display:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;min-height:clamp(250px,32vw,430px);display:flex;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 40%,var(--bg) 97%),#0b0a0d url(banner.jpg) center 55%/cover no-repeat}
+.top{display:flex;flex-direction:column;justify-content:space-between;width:100%;padding-top:18px;padding-bottom:6px}
+.bar{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px}
+.pills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.pills a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;background:var(--pill);border:3px solid var(--glow);border-radius:14px;box-shadow:3px 3px 8px 0 color-mix(in srgb,var(--glow) 70%,transparent);font-weight:700;white-space:nowrap;color:var(--link)}
+.pills a[aria-current=page]{background:var(--glow);color:#141018;text-shadow:none}
+.lang a{font-size:15px;min-height:40px}
+.pal{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:rgba(10,8,14,.55);border-radius:999px;padding:4px 8px;backdrop-filter:blur(4px)}
+.pal span{color:#e9e4ee;font-size:13px;padding:0 4px}
+.pal button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;background:var(--c)}
+.pal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--glow)}
+nav.main{margin-top:clamp(70px,14vw,200px)}
+</style>
+<div class="sky">
+<header class="top wrap">
+  <div class="bar">
+    <div class="pal" role="group" aria-label="Page colour">
+      <span><span lang="en">Colors</span><span lang="zh">配色</span></span>
+      <button data-pal="galaxy" style="--c:#121016" title="Galaxy"></button>
+      <button data-pal="night" style="--c:#0f1e2b" title="Deep night blue"></button>
+      <button data-pal="teal" style="--c:#0f363c" title="Deep teal"></button>
+      <button data-pal="ice" style="--c:#eef5f8" title="Pale ice blue"></button>
+      <button data-pal="sea" style="--c:#e7f3f0" title="Soft sea green"></button>
+      <button data-pal="lavender" style="--c:#f1eff8" title="Light lavender"></button>
+      <button data-pal="sand" style="--c:#f6f1e8" title="Warm sand"></button>
+      <button data-pal="white" style="--c:#ffffff" title="White"></button>
+    </div>
+    <ul class="pills lang" aria-label="Language">
+      <li><a href="#" data-set="en">English</a></li>
+      <li><a href="#" data-set="zh">中文</a></li>
+    </ul>
+  </div>
+  <nav class="main" aria-label="Site">
+    <ul class="pills">
+      <li><a href="#home"><span lang="en">Home</span><span lang="zh">主页</span></a></li>
+      <li><a href="#publications"><span lang="en">Publications</span><span lang="zh">论文</span></a></li>
+      <li><a href="#talks"><span lang="en">Talks &amp; Posters</span><span lang="zh">报告与海报</span></a></li>
+      <li><a href="#teaching"><span lang="en">Teaching &amp; Service</span><span lang="zh">教学与服务</span></a></li>
+      <li><a href="#links"><span lang="en">Links</span><span lang="zh">链接</span></a></li>
+      <li><a href="#life"><span lang="en">Life</span><span lang="zh">生活</span></a></li>
+    </ul>
+  </nav>
+</header>
+</div>
+
+<style>
+main{padding-bottom:64px}
+section[data-page]{display:none;animation:in .35s ease-out}
+section[data-page].on{display:block;padding-top:34px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:44px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h3{font-size:19px;margin:24px 0 4px}
+.note{font-size:13px;color:var(--mute);margin:18px 0 0}
+ol,ul.list{padding-inline-start:1.4em}
+ol li,ul.list li{margin:.55em 0;line-height:1.55}
+.when{color:var(--mute);white-space:nowrap}
+.tag{font-weight:700}
+.desc{color:var(--mute);margin:4px 0 8px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,4vw,40px);align-items:start}
+.card p{margin:.35em 0}
+.photo{width:clamp(150px,26vw,260px);aspect-ratio:4/5;border-radius:6px;box-shadow:6px 8px 14px rgba(0,0,0,.28);background:linear-gradient(160deg,#cfe9f3,#7fb8c9);display:grid;place-items:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.social a{border:1px solid var(--rule);border-radius:999px;padding:6px 14px;min-height:40px;display:inline-flex;align-items:center;font-size:15px}
+.alt{font-size:.5em;font-weight:600;color:var(--mute);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.chips li{border:2px solid var(--glow);border-radius:999px;padding:4px 14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 28px;padding:0;list-style:none}
+.grid2 li{padding:8px 0;border-bottom:1px dashed var(--rule)}
+.hobbies{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
+.hb{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;background:color-mix(in srgb,var(--pill) 60%,transparent)}
+.hb h3{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.hb p{margin:0 0 12px}
+.hbicon{width:28px;height:28px;color:var(--glow)}
+.hbph{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;align-items:start}
+.hb .ph{margin:0}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 16px;align-items:start}
+.ph{margin:0}
+.phb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.phb img{display:block;width:100%;height:auto;transition:transform .4s}
+.phb:hover img{transform:scale(1.03)}
+.pq{display:block;margin-top:4px;color:var(--ink)}
+.ph figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1200px);max-height:94vh;color:#eee}
+#lb::backdrop{background:rgba(5,4,8,.88)}
+#lbImg{display:block;max-width:100%;max-height:80vh;margin:0 auto;border-radius:6px}
+#lbCap{text-align:center;margin:10px 0 6px;font-size:15px}
+.lbnav{display:flex;justify-content:center;gap:12px}
+.lbnav button{min-width:44px;min-height:44px;border-radius:999px;border:2px solid var(--glow);background:#1c1822;color:#fff;font-size:18px;cursor:pointer}
+.pubs{list-style:none;padding-inline-start:0}
+.pubs li{margin:.8em 0;position:relative;padding-inline-start:3.4em}
+.star{color:var(--glow)}
+.pnote{margin:.3em 0 0;color:var(--mute);font-size:15px}
+.tog{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--glow);background:transparent;color:var(--ink);cursor:pointer;margin-top:6px}
+.tog[aria-pressed=true]{background:var(--glow);color:#141018}
+.tog[aria-pressed=true] .star{color:#141018}
+#publications.only li:not(.sel){display:none}
+#publications.only .grp:not(:has(.sel)){display:none}
+.selist li{margin:.6em 0}
+.pubs li::before{content:attr(data-n);position:absolute;inset-inline-start:0;font-weight:700;color:var(--glow)}
+.st{font-size:13px;font-weight:600;color:var(--glow);border:1px solid var(--glow);border-radius:999px;padding:0 7px;white-space:nowrap}
+.grid2 small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:600px){.card{grid-template-columns:1fr}.photo{order:-1;width:170px}}
+</style>
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section id="home" data-page>
+  <div class="card">
+    <div>
+      <h1><span lang="en">Tianyu Fang</span><span lang="zh">方天雨 <small class="alt">Tianyu Fang</small></span></h1>
+      <p><span lang="en">Doctoral Researcher in Wireless Communications and Signal Processing</span><span lang="zh">无线通信与信号处理方向博士研究员</span><br>
+      <a href="https://www.oulu.fi/en/university/faculties-and-units/faculty-information-technology-and-electrical-engineering/centre-for-wireless-communications"><span lang="en">Centre for Wireless Communications (CWC), University of Oulu, Finland</span><span lang="zh">芬兰奥卢大学 无线通信中心 (CWC)</span></a></p>
+      <p><span lang="en">Email:</span><span lang="zh">邮箱：</span> tianyu.fang [at] oulu.fi</p>
+      <div class="social">
+        <a href="https://scholar.google.com/citations?user=EEL9lrAAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://orcid.org/0009-0000-3694-6680">ORCID</a>
+        <a href="https://github.com/Nostalgia2022">GitHub</a>
+      </div>
+    </div>
+    <div class="photo"><img src="portrait.jpg" alt="Tianyu Fang in front of snowy mountains in Norway" width="640" height="800"></div>
+  </div>
+
+  <h2><span lang="en">About Me</span><span lang="zh">关于我</span></h2>
+  <p lang="en">I am a doctoral researcher at the Centre for Wireless Communications, University of Oulu, supervised by Prof. Nhan Thanh Nguyen and Prof. Markku Juntti. I develop structure-aware optimization and model-based learning methods for efficient integrated sensing and communications (ISAC). My work covers low-dimensional beamforming structures, hybrid and tri-hybrid architectures, deep unfolding, microwave linear analog computing (MiLAC), and beyond-diagonal reconfigurable intelligent surfaces (BD-RIS). I implement my methods in MATLAB and PyTorch and run large-scale simulations on CSC supercomputers.</p>
+  <p lang="zh">我是芬兰奥卢大学无线通信中心的博士研究员，导师为 Nhan Thanh Nguyen 教授和 Markku Juntti 教授。我的研究聚焦于通信感知一体化 (ISAC) 中的结构感知优化与模型驱动学习方法，包括低维波束成形结构、混合与三混合架构、深度展开、微波线性模拟计算 (MiLAC) 以及超对角可重构智能表面 (BD-RIS)。我使用 MATLAB 和 PyTorch 实现算法，并在 CSC 超级计算机上开展大规模仿真。</p>
+
+  <h2><span lang="en">Selected Publications</span><span lang="zh">代表作</span></h2>
+  <ul class="list selist">
+    <li><b>T. Fang</b> et al., “Optimal ISAC beamforming structure and efficient algorithms for sum rate and CRLB balancing,” <i>IEEE Trans. Signal Process.</i>, 2026. [<a href="https://github.com/Nostalgia2022/OBS-for-CRLB-ISAC"><span lang="en">code</span><span lang="zh">代码</span></a>]</li>
+    <li><b>T. Fang</b>, X. Zhou, and Y. Mao, “On the performance of lossless reciprocal MiLAC architectures in multi-user networks,” <i>IEEE Wireless Commun. Lett.</i>, 2026.</li>
+    <li><b>T. Fang</b> and Y. Mao, “Optimal beamforming structure and efficient optimization algorithms for generalized multi-group multicast beamforming optimization,” <i>IEEE Trans. Signal Process.</i>, 2025.</li>
+    <li><b>T. Fang</b> and Y. Mao, “Rate splitting multiple access: Optimal beamforming structure and efficient optimization algorithms,” <i>IEEE Trans. Wireless Commun.</i>, 2024.</li>
+    <li><b>T. Fang</b> and Y. Mao, “A low-complexity beamforming design for beyond-diagonal RIS aided multi-user networks,” <i>IEEE Commun. Lett.</i>, 2024. [<a href="https://github.com/YijieLinaMao/BD-RIS-low-complexity"><span lang="en">code</span><span lang="zh">代码</span></a>]</li>
+  </ul>
+  <p><a href="#publications"><span lang="en">All publications →</span><span lang="zh">全部论文 →</span></a></p>
+
+  <h2><span lang="en">Research Interests</span><span lang="zh">研究兴趣</span></h2>
+  <ul class="chips">
+    <li><span lang="en">Integrated sensing and communications (ISAC)</span><span lang="zh">通信感知一体化 (ISAC)</span></li>
+    <li><span lang="en">Optimization for wireless communications</span><span lang="zh">无线通信优化</span></li>
+    <li><span lang="en">Model-based learning and deep unfolding</span><span lang="zh">模型驱动学习与深度展开</span></li>
+    <li><span lang="en">Hybrid / tri-hybrid beamforming</span><span lang="zh">混合 / 三混合波束成形</span></li>
+    <li>MiLAC</li>
+    <li><span lang="en">Massive MIMO</span><span lang="zh">大规模 MIMO</span></li>
+    <li>BD-RIS</li>
+    <li><span lang="en">Rate-splitting multiple access</span><span lang="zh">速率分割多址 (RSMA)</span></li>
+  </ul>
+
+  <h2><span lang="en">Education</span><span lang="zh">教育经历</span></h2>
+  <ul class="list">
+    <li><span class="when"><span lang="en">2024 – expected 2027:</span><span lang="zh">2024 – 2027（预计）：</span></span> <span lang="en">Doctor of Science (Technology), Communications Engineering, <a href="https://www.oulu.fi/en">University of Oulu</a>, Finland. Dissertation: <i>Model-Based AI/ML-Enhanced Transceiver Designs for Integrated Sensing and Communications</i></span><span lang="zh">技术科学博士，通信工程，<a href="https://www.oulu.fi/en">芬兰奥卢大学</a>。学位论文：<i>Model-Based AI/ML-Enhanced Transceiver Designs for Integrated Sensing and Communications</i></span></li>
+    <li><span class="when">2020 – 2023:</span> <span lang="en">Master's degree, Information Engineering, <a href="https://www.shanghaitech.edu.cn/eng/">ShanghaiTech University</a>, China. Supervisors: Prof. Zhencai Zhu and Prof. Yijie Mao</span><span lang="zh">硕士，信息工程，<a href="https://www.shanghaitech.edu.cn/">上海科技大学</a>。导师：朱振才教授、毛奕婕教授</span></li>
+    <li><span class="when">2016 – 2020:</span> <span lang="en">Bachelor's degree, Electronics and Information Science and Technology, <a href="https://en.scu.edu.cn/">Sichuan University</a>, China</span><span lang="zh">学士，电子信息科学与技术，<a href="https://www.scu.edu.cn/">四川大学</a></span></li>
+  </ul>
+
+  <h2><span lang="en">Research Experience</span><span lang="zh">研究经历</span></h2>
+  <h3><span lang="en">Doctoral Researcher, Centre for Wireless Communications, University of Oulu</span><span lang="zh">博士研究员，奥卢大学无线通信中心</span> <span class="when"><span lang="en">· Jan 2024 – present</span><span lang="zh">· 2024 年 1 月至今</span></span></h3>
+  <ul class="list">
+    <li lang="en">Derive optimal and low-dimensional beamforming structures for communication–sensing trade-offs, enabling efficient algorithms for sum-rate, fairness and Cramér–Rao lower-bound optimization.</li>
+    <li lang="zh">推导通信–感知权衡下的最优低维波束成形结构，为和速率、公平性及克拉美–罗下界优化提供高效算法。</li>
+    <li lang="en">Develop hybrid and tri-hybrid ISAC transceivers enabled by dynamic metasurface antennas, combining analytical optimization with scalable numerical methods.</li>
+    <li lang="zh">研究基于动态超表面天线的混合与三混合 ISAC 收发机，结合解析优化与可扩展数值方法。</li>
+    <li lang="en">Design model-based learning methods, including deep-unfolded shifted power iteration, that keep interpretable signal-processing structure while reducing computational cost.</li>
+    <li lang="zh">设计模型驱动学习方法（如深度展开的移位幂迭代），在保留可解释信号处理结构的同时降低计算复杂度。</li>
+    <li lang="en">Collaborate with researchers at Ben-Gurion University of the Negev and the University of California, Irvine on ISAC beamforming theory and algorithms.</li>
+    <li lang="zh">与以色列内盖夫本-古里安大学、美国加州大学尔湾分校的研究人员合作开展 ISAC 波束成形理论与算法研究。</li>
+  </ul>
+  <h3><span lang="en">Research Mentoring</span><span lang="zh">科研指导</span> <span class="when"><span lang="en">· 2023 – 2026</span><span lang="zh">· 2023 – 2026 年</span></span></h3>
+  <ul class="list">
+    <li lang="en">Mentored Xiaohua Zhou (ShanghaiTech University) on BD-RIS, MiLAC and rate-splitting multiple access, from problem formulation and algorithm design to theoretical analysis, numerical evaluation and manuscript preparation. Our joint work appeared in IEEE TWC, IoT-J, Communications Letters, Wireless Communications Letters, ICC and GLOBECOM.</li>
+    <li lang="zh">曾指导上海科技大学周晓华开展 BD-RIS、MiLAC 与速率分割多址研究，涵盖问题建模、算法设计、理论分析、数值仿真与论文撰写。合作成果发表于 IEEE TWC、IoT-J、Communications Letters、Wireless Communications Letters、ICC 和 GLOBECOM。</li>
+  </ul>
+
+
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications" data-page>
+  <h1><span lang="en">Publications</span><span lang="zh">发表论文</span></h1>
+  <p class="desc"><span lang="en">J = journal, C = conference, P = preprint or under review. Also on</span><span lang="zh">J = 期刊，C = 会议，P = 预印本 / 在审。另见</span> <a href="https://scholar.google.com/citations?user=EEL9lrAAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  <button class="tog" id="onlySel" aria-pressed="false"><span class="star">★</span> <span lang="en">Show selected only</span><span lang="zh">只看代表作</span></button>
+
+  <div class="grp">
+  <h2><span lang="en">Journal Articles</span><span lang="zh">期刊论文</span></h2>
+  <ol class="pubs">
+    <li data-n="J10">S. Uniyal, <b>T. Fang</b>, M. Di Renzo, M. Juntti, and N. T. Nguyen, “Performance analysis and joint beamforming for hybrid RIS-aided massive MIMO ISAC,” <i>IEEE Transactions on Wireless Communications</i>, vol. 25, pp. 27514–27531, 2026.</li>
+    <li data-n="J9" class="sel"><span class="star" title="Selected" aria-label="Selected">★</span> <b>T. Fang</b>, X. Zhou, and Y. Mao, “On the performance of lossless reciprocal MiLAC architectures in multi-user networks,” <i>IEEE Wireless Communications Letters</i>, vol. 15, pp. 2609–2613, 2026.<p class="pnote"><span lang="en">Proves that a lossless reciprocal MiLAC cannot match fully digital beamforming in general multi-user MISO networks.</span><span lang="zh">证明了在一般多用户 MISO 网络中，无损互易 MiLAC 无法达到全数字波束成形的性能。</span></p></li>
+    <li data-n="J8">X. Zhou, <b>T. Fang</b>, Y. Mao, and B. Clerckx, “A generalized beyond-diagonal RIS architecture: Theory and design via structure-oriented symmetric unitary projection,” <i>IEEE Transactions on Wireless Communications</i>, vol. 25, pp. 23686–23702, 2026.</li>
+    <li data-n="J7" class="sel"><span class="star" title="Selected" aria-label="Selected">★</span> <b>T. Fang</b>, M. Ma, M. Juntti, N. Shlezinger, A. L. Swindlehurst, and N. T. Nguyen, “Optimal ISAC beamforming structure and efficient algorithms for sum rate and CRLB balancing,” <i>IEEE Transactions on Signal Processing</i>, vol. 74, pp. 2400–2416, 2026. [<a href="https://github.com/Nostalgia2022/OBS-for-CRLB-ISAC"><span lang="en">code</span><span lang="zh">代码</span></a>]<p class="pnote"><span lang="en">Derives the optimal beamforming structure for ISAC, balancing the communications sum rate and the sensing CRLB, and builds efficient low-complexity algorithms on it.</span><span lang="zh">推导了 ISAC 的最优波束成形结构，在通信和速率与感知 CRLB 之间取得平衡，并据此设计高效低复杂度算法。</span></p></li>
+    <li data-n="J6">Y. Wang, <b>T. Fang</b>, and Y. Mao, “An efficient beamforming optimization framework for generalized rate-splitting with imperfect CSIT,” <i>IEEE Transactions on Communications</i>, vol. 73, no. 9, pp. 7415–7430, 2025.</li>
+    <li data-n="J5" class="sel"><span class="star" title="Selected" aria-label="Selected">★</span> <b>T. Fang</b> and Y. Mao, “Optimal beamforming structure and efficient optimization algorithms for generalized multi-group multicast beamforming optimization,” <i>IEEE Transactions on Signal Processing</i>, vol. 73, pp. 2719–2735, 2025.<p class="pnote"><span lang="en">Reveals the optimal beamforming structure for generalized multi-group multicast and turns it into efficient optimization algorithms.</span><span lang="zh">揭示了广义多组多播的最优波束成形结构，并据此设计高效优化算法。</span></p></li>
+    <li data-n="J4">X. Zhou, <b>T. Fang</b>, and Y. Mao, “Rate-splitting multiple access for green communications: A survey and robust beamforming design,” <i>IEEE Internet of Things Journal</i>, vol. 12, no. 10, pp. 14469–14483, 2025.</li>
+    <li data-n="J3">X. Zhou, <b>T. Fang</b>, and Y. Mao, “Joint active and passive beamforming optimization for beyond-diagonal RIS-aided multi-user communications,” <i>IEEE Communications Letters</i>, vol. 29, no. 3, pp. 517–521, 2025.</li>
+    <li data-n="J2" class="sel"><span class="star" title="Selected" aria-label="Selected">★</span> <b>T. Fang</b> and Y. Mao, “Rate splitting multiple access: Optimal beamforming structure and efficient optimization algorithms,” <i>IEEE Transactions on Wireless Communications</i>, vol. 23, no. 10, pp. 15642–15657, 2024.<p class="pnote"><span lang="en">Characterizes the optimal beamforming structure of rate-splitting multiple access and uses it to design efficient optimization algorithms.</span><span lang="zh">刻画了速率分割多址 (RSMA) 的最优波束成形结构，并据此设计高效优化算法。</span></p></li>
+    <li data-n="J1" class="sel"><span class="star" title="Selected" aria-label="Selected">★</span> <b>T. Fang</b> and Y. Mao, “A low-complexity beamforming design for beyond-diagonal RIS aided multi-user networks,” <i>IEEE Communications Letters</i>, vol. 28, no. 1, pp. 203–207, 2024. [<a href="https://github.com/YijieLinaMao/BD-RIS-low-complexity"><span lang="en">code</span><span lang="zh">代码</span></a>]<p class="pnote"><span lang="en">A low-complexity beamforming design for beyond-diagonal RIS in multi-user networks.</span><span lang="zh">面向多用户网络的超对角 RIS 低复杂度波束成形设计。</span></p></li>
+  </ol>
+  </div>
+
+  <div class="grp">
+  <h2><span lang="en">Conference Papers</span><span lang="zh">会议论文</span></h2>
+  <ol class="pubs">
+    <li data-n="C9">X. Zhou, <b>T. Fang</b>, Y. Mao, and B. Clerckx, “Two-layer microwave linear analog computer (MiLAC)-aided multi-user MISO networks,” <i>Proc. IEEE GLOBECOM</i>, 2026.</li>
+    <li data-n="C8"><b>T. Fang</b>, M. Ma, M. Juntti, and N. T. Nguyen, “Tri-hybrid beamforming design for integrated sensing and communications,” <i>Proc. IEEE ICASSP</i>, pp. 22347–22351, 2026.</li>
+    <li data-n="C7">X. Zhou, <b>T. Fang</b>, and Y. Mao, “A novel Q-stem connected architecture for beyond-diagonal reconfigurable intelligent surfaces,” <i>Proc. IEEE ICC</i>, pp. 6880–6885, 2025.</li>
+    <li data-n="C6"><b>T. Fang</b>, N. T. Nguyen, and M. Juntti, “Low-complexity Cramér–Rao lower bound and sum rate optimization in ISAC systems,” <i>Proc. IEEE ICASSP</i>, pp. 1–5, 2025.</li>
+    <li data-n="C5">M. Ma, <b>T. Fang</b>, N. Shlezinger, A. L. Swindlehurst, M. Juntti, and N. T. Nguyen, “Model-based machine learning for max-min fairness beamforming design in JCAS systems,” <i>Proc. IEEE ICASSP</i>, pp. 1–5, 2025.</li>
+    <li data-n="C4">N. T. Nguyen, <b>T. Fang</b>, H. Q. Ngo, and M. Juntti, “Multi-static cell-free massive MIMO ISAC: Performance analysis and power allocation,” <i>Proc. Asilomar Conference on Signals, Systems, and Computers</i>, pp. 647–652, 2024.</li>
+    <li data-n="C3"><b>T. Fang</b>, N. T. Nguyen, and M. Juntti, “Beamforming design for max-min fairness performance balancing in ISAC systems,” <i>Proc. IEEE SPAWC</i>, pp. 336–340, 2024.</li>
+    <li data-n="C2"><b>T. Fang</b> and Y. Mao, “Optimal beamforming structure for rate splitting multiple access,” <i>Proc. IEEE ICASSP</i>, pp. 9161–9165, 2024.</li>
+    <li data-n="C1"><b>T. Fang</b>, Y. Mao, S. Shen, Z. Zhu, and B. Clerckx, “Fully connected reconfigurable intelligent surface aided rate-splitting multiple access for multi-user multi-antenna transmission,” <i>Proc. IEEE ICC Workshops</i>, pp. 675–680, 2022.</li>
+  </ol>
+  </div>
+
+  <div class="grp">
+  <h2><span lang="en">Preprints and Under Review</span><span lang="zh">预印本与在审论文</span></h2>
+  <ol class="pubs">
+    <li data-n="P5"><b>T. Fang</b>, N. T. Nguyen, and M. Juntti, “Linear-complexity hybrid beamforming for ISAC: From optimization to deep unfolding,” <span class="st">submitted</span> to <i>IEEE Transactions on Signal Processing</i>, 2026. [<a href="https://github.com/Nostalgia2022/Linear-Complexity-HBF-for-ISAC"><span lang="en">code</span><span lang="zh">代码</span></a>]</li>
+    <li data-n="P4">X. Zhou, <b>T. Fang</b>, M. Nerini, Y. Mao, and B. Clerckx, “Two-layer microwave linear analog computer (MiLAC)-aided multi-user MIMO networks,” <span class="st">submitted</span> to <i>IEEE Transactions on Wireless Communications</i>, 2026, <a href="https://arxiv.org/abs/2610.38213">arXiv:2610.38213</a>.</li>
+    <li data-n="P3"><b>T. Fang</b>, M. Ma, M. Juntti, I. Lee, J. Kang, and N. T. Nguyen, “Tri-hybrid beamforming design for large-scale MIMO ISAC systems,” <span class="st">submitted</span> to <i>IEEE Transactions on Signal Processing</i>, 2026, <a href="https://arxiv.org/abs/2609.20092">arXiv:2609.20092</a>.</li>
+    <li data-n="P2">S. Uniyal, <b>T. Fang</b>, V.-D. Nguyen, H. Q. Ngo, M. Juntti, and N. T. Nguyen, “Massive MIMO ISAC under target-angle uncertainty: CRLB outage analysis and robust resource allocation,” <span class="st">submitted</span> to <i>IEEE Transactions on Signal Processing</i>, 2026, <a href="https://arxiv.org/abs/2609.18467">arXiv:2609.18467</a>.</li>
+    <li data-n="P1"><b>T. Fang</b>, N. T. Nguyen, and M. Juntti, “Deep unfolded shifted power iteration-based ISAC beamforming for sum rate and CRLB balancing,” <span class="st">in revision</span> at <i>IEEE Communications Letters</i>, 2026. [<a href="https://github.com/Nostalgia2022/Deep-unfolded-SGPI"><span lang="en">code</span><span lang="zh">代码</span></a>]</li>
+  </ol>
+  </div>
+</section>
+
+<!-- ============ TALKS ============ -->
+<section id="talks" data-page>
+  <h1><span lang="en">Talks and Posters</span><span lang="zh">学术报告与海报</span></h1>
+  <p class="desc"><span lang="en">Presentations I gave in person, newest first.</span><span lang="zh">本人现场报告，按时间倒序。</span></p>
+
+  <h2><span lang="en">Oral Presentations</span><span lang="zh">口头报告</span></h2>
+  <ol>
+    <li><b>Tri-hybrid beamforming design for integrated sensing and communications</b>, IEEE ICASSP 2026, <span lang="en">Barcelona, Spain</span><span lang="zh">西班牙巴塞罗那</span>, <span class="when"><span lang="en">May 2026</span><span lang="zh">2026 年 5 月</span></span></li>
+    <li><b>Low-complexity Cramér–Rao lower bound and sum rate optimization in ISAC systems</b>, IEEE ICASSP 2025, <span lang="en">Hyderabad, India</span><span lang="zh">印度海得拉巴</span>, <span class="when"><span lang="en">April 2025</span><span lang="zh">2025 年 4 月</span></span></li>
+    <li><b>Fully connected reconfigurable intelligent surface aided rate-splitting multiple access for multi-user multi-antenna transmission</b>, IEEE ICC 2022 Workshops, <span lang="en">Seoul, Korea (presented online)</span><span lang="zh">韩国首尔（线上报告）</span>, <span class="when"><span lang="en">May 2022</span><span lang="zh">2022 年 5 月</span></span></li>
+  </ol>
+
+  <h2><span lang="en">Posters</span><span lang="zh">海报展示</span></h2>
+  <ol start="4">
+    <li><b>Beamforming design for max-min fairness performance balancing in ISAC systems</b>, IEEE SPAWC 2024, <span lang="en">Lucca, Italy</span><span lang="zh">意大利卢卡</span>, <span class="when"><span lang="en">September 2024</span><span lang="zh">2024 年 9 月</span></span></li>
+    <li><b>Optimal beamforming structure for rate splitting multiple access</b>, IEEE ICASSP 2024, <span lang="en">Seoul, Korea</span><span lang="zh">韩国首尔</span>, <span class="when"><span lang="en">April 2024</span><span lang="zh">2024 年 4 月</span></span></li>
+  </ol>
+</section>
+
+<!-- ============ TEACHING & SERVICE ============ -->
+<section id="teaching" data-page>
+  <h1><span lang="en">Teaching and Service</span><span lang="zh">教学与学术服务</span></h1>
+  <h2><span lang="en">Teaching</span><span lang="zh">教学</span></h2>
+  <ul class="list">
+    <li><span class="when"><span lang="en">Fall 2022:</span><span lang="zh">2022 年秋季：</span></span> <span lang="en">Teaching Assistant, Signal and System Lab (EE150L), ShanghaiTech University — guided lab simulations and assessed work for about 40 students</span><span lang="zh">助教，信号与系统实验 (EE150L)，上海科技大学 —— 指导约 40 名学生的实验仿真并批改作业</span></li>
+  </ul>
+  <h2><span lang="en">Peer Review</span><span lang="zh">审稿</span></h2>
+  <ul class="list">
+    <li>IEEE Journal on Selected Areas in Communications</li>
+    <li>IEEE Transactions on Signal Processing</li>
+    <li>IEEE Transactions on Wireless Communications</li>
+    <li>IEEE Transactions on Communications</li>
+    <li>IEEE Transactions on Vehicular Technology</li>
+    <li>IEEE Transactions on Mobile Computing</li>
+    <li>IEEE Open Journal of the Communications Society</li>
+    <li>IEEE Communications Letters</li>
+    <li>IEEE Wireless Communications Letters</li>
+    <li>IEEE Signal Processing Letters</li>
+  </ul>
+</section>
+
+
+<!-- ============ LINKS ============ -->
+<section id="links" data-page>
+  <h1><span lang="en">Links</span><span lang="zh">链接</span></h1>
+  <h2><span lang="en">Groups and Supervisors</span><span lang="zh">研究组与导师</span></h2>
+  <ul class="grid2">
+    <li><a href="https://www.oulu.fi/en/university/faculties-and-units/faculty-information-technology-and-electrical-engineering/centre-for-wireless-communications">Centre for Wireless Communications (CWC)</a><small><span lang="en">University of Oulu · my doctoral research group</span><span lang="zh">奥卢大学无线通信中心 · 博士所在研究组</span></small></li>
+    <li><a href="https://yijielinamao.github.io/researchLab.html">FineCom Laboratory</a><small><span lang="en">ShanghaiTech University · my master's research group</span><span lang="zh">上海科技大学 FineCom 实验室 · 硕士所在研究组</span></small></li>
+    <li><a href="https://nhanng9115.github.io/homepage/">Nhan Thanh Nguyen</a><small><span lang="en">Assistant Professor and Academy Research Fellow, CWC, University of Oulu · my doctoral supervisor</span><span lang="zh">奥卢大学 CWC 助理教授、芬兰科学院研究员 · 博士导师</span></small></li>
+    <li><a href="https://www.oulu.fi/en/researchers/markku-juntti">Markku Juntti</a><small><span lang="en">Professor of Communications Engineering, CWC, University of Oulu · my doctoral supervisor</span><span lang="zh">奥卢大学 CWC 通信工程教授 · 博士导师</span></small></li>
+    <li><a href="https://yijielinamao.github.io/">Yijie (Lina) Mao</a><small><span lang="en">Assistant Professor, ShanghaiTech University · my master's supervisor</span><span lang="zh">上海科技大学助理教授 · 硕士导师</span></small></li>
+  </ul>
+
+  <h2><span lang="en">Useful Tools</span><span lang="zh">实用工具</span></h2>
+  <ul class="grid2">
+    <li><a href="https://ieeexplore.ieee.org">IEEE Xplore</a><small><span lang="en">IEEE papers</span><span lang="zh">IEEE 文献库</span></small></li>
+    <li><a href="https://arxiv.org/list/eess.SP/recent">arXiv eess.SP</a><small><span lang="en">Signal processing preprints</span><span lang="zh">信号处理预印本</span></small></li>
+    <li><a href="https://cvxr.com/cvx/">CVX</a><small><span lang="en">Convex optimization in MATLAB</span><span lang="zh">MATLAB 凸优化工具箱</span></small></li>
+    <li><a href="https://www.manopt.org">Manopt</a><small><span lang="en">Optimization on manifolds</span><span lang="zh">流形优化工具箱</span></small></li>
+  </ul>
+</section>
+
+<!-- ============ LIFE ============ -->
+<section id="life" data-page>
+  <h1><span lang="en">Life</span><span lang="zh">生活</span></h1>
+  <p class="desc"><span lang="en">Outside research — a few places I have been, newest first.</span><span lang="zh">科研之外 —— 走过的一些地方（按时间倒序）。</span></p>
+  <h2><span lang="en">Travel</span><span lang="zh">旅行</span></h2>
+  <div class="gallery">
+    <figure class="ph"><button class="phb" data-i="2" aria-label="Open photo: Shepherd Gate Clock, Royal Observatory Greenwich, London, July 2026"><img src="life/greenwich.jpg" alt="Shepherd Gate Clock, Royal Observatory Greenwich, London, July 2026" width="960" height="1280" loading="lazy"></button><figcaption><span lang="en">Shepherd Gate Clock, Royal Observatory Greenwich, London, July 2026</span><span lang="zh">伦敦格林尼治皇家天文台的牧羊人门钟，2026 年 7 月</span></figcaption></figure>
+    <figure class="ph"><button class="phb" data-i="3" aria-label="Open photo: Cabo da Roca near Lisbon, the westernmost point of mainland Europe, December 2025"><img src="life/coast-sea.jpg" alt="Cabo da Roca near Lisbon, the westernmost point of mainland Europe, December 2025" width="1050" height="1400" loading="lazy"></button><figcaption><span lang="en">Cabo da Roca near Lisbon, the westernmost point of mainland Europe, December 2025. <span class="pq"><i>“Onde a terra se acaba e o mar começa”</i> — “Where the land ends and the sea begins” (Luís de Camões)</span></span><span lang="zh">里斯本罗卡角，欧洲大陆最西端，2025 年 12 月。<span class="pq"><i>“Onde a terra se acaba e o mar começa”</i> —— 陆止于此，海始于斯（卡蒙斯）</span></span></figcaption></figure>
+    <figure class="ph"><button class="phb" aria-label="Open photo: With friends at Cabo da Roca, December 2025"><img src="life/cabo-friends.jpg" alt="With friends at Cabo da Roca, December 2025" width="1400" height="1081" loading="lazy"></button><figcaption><span lang="en">With friends at Cabo da Roca, December 2025</span><span lang="zh">与朋友们在罗卡角，2025 年 12 月</span></figcaption></figure>
+    <figure class="ph"><button class="phb" aria-label="Open photo: OLVI Foundation NeuroChallenge 2025 finals, Kuopio, Finland, November 2025. Our team Seven Queens received an honorary mention for “Smart Brain Band: Accurate Sleep Aid”; our friends’ team SiriusCeption won 2nd prize"><img src="life/neurochallenge.jpg" alt="OLVI Foundation NeuroChallenge 2025 finals, Kuopio, Finland, November 2025. Our team Seven Queens received an honorary mention for “Smart Brain Band: Accurate Sleep Aid”; our friends’ team SiriusCeption won 2nd prize" width="1400" height="1023" loading="lazy"></button><figcaption><span lang="en">OLVI Foundation NeuroChallenge 2025 finals, Kuopio, Finland, November 2025. Our team Seven Queens received an honorary mention for “Smart Brain Band: Accurate Sleep Aid”; our friends’ team SiriusCeption won 2nd prize</span><span lang="zh">OLVI 基金会 NeuroChallenge 2025 决赛，芬兰库奥皮奥，2025 年 11 月。我们的 Seven Queens 团队凭“Smart Brain Band: Accurate Sleep Aid”获荣誉提名；朋友们的 SiriusCeption 团队获二等奖</span></figcaption></figure>
+    <figure class="ph"><button class="phb" aria-label="Open photo: Above the Orangerie and the Pièce d’eau des Suisses, Versailles, summer 2025"><img src="life/versailles-terrace.jpg" alt="Above the Orangerie and the Pièce d’eau des Suisses, Versailles, summer 2025" width="1400" height="819" loading="lazy"></button><figcaption><span lang="en">Above the Orangerie and the Pièce d’eau des Suisses, Versailles, summer 2025</span><span lang="zh">凡尔赛宫橘园与瑞士人湖上方的露台，2025 年夏</span></figcaption></figure>
+    <figure class="ph"><button class="phb" aria-label="Open photo: Lavender fields at Terraroma, Valensole Plateau, Provence, summer 2025"><img src="life/provence-lavender.jpg" alt="Lavender fields at Terraroma, Valensole Plateau, Provence, summer 2025" width="1400" height="681" loading="lazy"></button><figcaption><span lang="en">Lavender fields at Terraroma, Valensole Plateau, Provence, summer 2025</span><span lang="zh">普罗旺斯瓦朗索勒高原 Terraroma 薰衣草花田，2025 年夏</span></figcaption></figure>
+    <figure class="ph"><button class="phb" aria-label="Open photo: With friends on Fourvière hill, Lyon, France, summer 2025"><img src="life/lyon-friends.jpg" alt="With friends on Fourvière hill, Lyon, France, summer 2025" width="1400" height="735" loading="lazy"></button><figcaption><span lang="en">With friends on Fourvière hill, Lyon, France, summer 2025</span><span lang="zh">与朋友们在法国里昂富维耶山，2025 年夏</span></figcaption></figure>
+    <figure class="ph"><button class="phb" aria-label="Open photo: With friends at the Arctic Circle, Rovaniemi, Finland, December 2024"><img src="life/rovaniemi.jpg" alt="With friends at the Arctic Circle, Rovaniemi, Finland, December 2024" width="854" height="1280" loading="lazy"></button><figcaption><span lang="en">With friends at the Arctic Circle, Rovaniemi, Finland, December 2024</span><span lang="zh">与朋友们在芬兰罗瓦涅米北极圈，2024 年 12 月</span></figcaption></figure>
+    <figure class="ph"><button class="phb" data-i="0" aria-label="Open photo: Stegastein viewpoint above the Aurlandsfjord, Norway, June 2024"><img src="life/norway-fjord.jpg" alt="Stegastein viewpoint above the Aurlandsfjord, Norway, June 2024" width="1400" height="1050" loading="lazy"></button><figcaption><span lang="en">Stegastein viewpoint above the Aurlandsfjord, Norway, June 2024</span><span lang="zh">挪威 Aurlandsfjord 峡湾上方的 Stegastein 观景台，2024 年 6 月</span></figcaption></figure>
+    <figure class="ph"><button class="phb" data-i="1" aria-label="Open photo: Snowy peaks above the Aurlandsfjord, Norway, June 2024"><img src="life/norway-mountains.jpg" alt="Snowy peaks above the Aurlandsfjord, Norway, June 2024" width="980" height="1272" loading="lazy"></button><figcaption><span lang="en">Snowy peaks above the Aurlandsfjord, Norway, June 2024</span><span lang="zh">挪威 Aurlandsfjord 峡湾旁的雪山，2024 年 6 月</span></figcaption></figure>
+  </div>
+
+  <h2><span lang="en">Hobbies</span><span lang="zh">爱好</span></h2>
+  <div class="hobbies">
+    <article class="hb">
+      <h3><svg class="hbicon" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M22 14 L32 44 L42 14 Z"/><path d="M27 14 L32 44 L37 14"/><path d="M22 14 Q32 8 42 14"/><path d="M24 22 H40 M26 30 H38"/></g><circle cx="32" cy="50" r="7" fill="currentColor"/></svg><span lang="en">Badminton</span><span lang="zh">羽毛球</span></h3>
+      <p><span lang="en">My favourite sport, and my way to switch off from research.</span><span lang="zh">我最喜欢的运动，也是科研之余放松的方式。</span></p>
+    </article>
+    <article class="hb">
+      <h3><span lang="en">Riichi mahjong</span><span lang="zh">立直麻将</span></h3>
+      <p><span lang="en">I play on <a href="https://mahjongsoul.yo-star.com/">Mahjong Soul</a> and reached the <b>Saint (雀圣)</b> rank on 27 April 2025.</span><span lang="zh">我在<a href="https://mahjongsoul.yo-star.com/">雀魂</a>上打立直麻将，2025 年 4 月 27 日达到<b>雀圣</b>段位。</span></p>
+      <figure class="ph"><button class="phb" aria-label="Open photo: Saint rank certificate, Mahjong Soul, 27 April 2025"><img src="life/mahjong-saint.jpg" alt="Saint rank certificate, Mahjong Soul, 27 April 2025" width="845" height="690" loading="lazy"></button><figcaption><span lang="en">Saint rank certificate, Mahjong Soul, 27 April 2025</span><span lang="zh">雀魂雀圣认定书，2025 年 4 月 27 日</span></figcaption></figure>
+    </article>
+    <article class="hb">
+      <h3><span lang="en">Dota 2</span><span lang="zh">Dota 2</span></h3>
+      <p><span lang="en"><b>Immortal</b> rank. In August 2026 I ranked <b>9th among Grimstroke players</b> on the China server: 212 matches, 60% win rate, KDA 6.83.</span><span lang="zh"><b>冠绝一世</b>段位。2026 年 8 月位列<b>国服天涯墨客第 9 名</b>：212 场，胜率 60%，KDA 6.83。</span></p>
+      <div class="hbph">
+        <figure class="ph"><button class="phb" aria-label="Open photo: Reaching Immortal rank in Dota 2"><img src="life/dota-immortal.jpg" alt="Reaching Immortal rank in Dota 2" width="858" height="515" loading="lazy"></button><figcaption><span lang="en">Reaching Immortal rank in Dota 2</span><span lang="zh">Dota 2 达到冠绝一世</span></figcaption></figure>
+        <figure class="ph"><button class="phb" aria-label="Open photo: No. 9 Grimstroke on the China server, August 2026"><img src="life/dota-grimstroke.jpg" alt="No. 9 Grimstroke on the China server, August 2026" width="542" height="800" loading="lazy"></button><figcaption><span lang="en">No. 9 Grimstroke on the China server, August 2026</span><span lang="zh">国服第 9 天涯墨客，2026 年 8 月</span></figcaption></figure>
+      </div>
+    </article>
+  </div>
+  <dialog id="lb" aria-label="Photo viewer">
+    <img id="lbImg" alt="">
+    <p id="lbCap"></p>
+    <div class="lbnav"><button id="lbPrev" aria-label="Previous photo">←</button><button id="lbClose" aria-label="Close">✕</button><button id="lbNext" aria-label="Next photo">→</button></div>
+  </dialog>
+</section>
+
+</main>
+
+
+<style>
+footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<footer class="wrap">
+  <span lang="en">© 2026 Tianyu Fang · Last updated December 2026</span><span lang="zh">© 2026 方天雨 · 最后更新于 2026 年 12 月</span><br><span lang="en">Banner: Sombrero Galaxy (M104), NASA and the Hubble Heritage Team (STScI/AURA)</span><span lang="zh">横幅图片：草帽星系 (M104)，NASA 与哈勃传承团队 (STScI/AURA)</span>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const pages = [...document.querySelectorAll('section[data-page]')];
+  const navLinks = [...document.querySelectorAll('nav.main a')];
+  const langLinks = [...document.querySelectorAll('.lang a')];
+  const titles = {en:'Tianyu Fang — ', zh:'方天雨 — '};
+
+  function setLang(l){
+    root.dataset.lang = l;
+    root.lang = l === 'zh' ? 'zh-CN' : 'en';
+    langLinks.forEach(a => a.setAttribute('aria-current', a.dataset.set === l ? 'page' : 'false'));
+    try { localStorage.setItem('lang', l); } catch(e){}
+    route();
+  }
+  function route(){
+    const id = (location.hash || '#home').slice(1);
+    const target = pages.find(p => p.id === id) || pages[0];
+    pages.forEach(p => p.classList.toggle('on', p === target));
+    navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'page' : 'false'));
+    const cur = navLinks.find(a => a.getAttribute('href') === '#' + target.id);
+    const label = cur ? cur.querySelector('[lang=' + root.dataset.lang + ']').textContent : '';
+    document.title = titles[root.dataset.lang] + label;
+  }
+  const palBtns = [...document.querySelectorAll('.pal button')];
+  function setPal(p){
+    if (!palBtns.some(b => b.dataset.pal === p)) p = 'galaxy';
+    root.dataset.pal = p;
+    palBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.pal === p));
+    try { localStorage.setItem('pal', p); } catch(e){}
+  }
+  palBtns.forEach(b => b.addEventListener('click', () => setPal(b.dataset.pal)));
+  let savedPal = 'galaxy';
+  try { savedPal = localStorage.getItem('pal') || 'galaxy'; } catch(e){}
+  setPal(savedPal);
+  const tog = document.getElementById('onlySel'), pubSec = document.getElementById('publications');
+  tog.addEventListener('click', () => { const on = tog.getAttribute('aria-pressed') !== 'true'; tog.setAttribute('aria-pressed', on); pubSec.classList.toggle('only', on); });
+  const phBtns = [...document.querySelectorAll('.phb')], lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+  let cur = 0;
+  function showPh(i){ cur = (i + phBtns.length) % phBtns.length; const im = phBtns[cur].querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = phBtns[cur].parentElement.querySelector('figcaption [lang=' + root.dataset.lang + ']').textContent; }
+  phBtns.forEach((b, i) => b.addEventListener('click', () => { showPh(i); try { lb.showModal(); } catch(e) { lb.setAttribute('open', ''); } }));
+  document.getElementById('lbPrev').addEventListener('click', () => showPh(cur - 1));
+  document.getElementById('lbNext').addEventListener('click', () => showPh(cur + 1));
+  document.getElementById('lbClose').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPh(cur - 1); if (e.key === 'ArrowRight') showPh(cur + 1); });
+  langLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); setLang(a.dataset.set); }));
+  window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+  let saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch(e){}
+  setLang(saved === 'zh' ? 'zh' : 'en');
+}
+</script>
+</body>
+</html>
