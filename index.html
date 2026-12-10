@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Tianyu Fang</title>
 <meta name="claude:search" content="A bilingual English and Chinese personal academic homepage of a wireless communications researcher, with pages for home, publications with selected papers and code links, talks and posters, teaching and service, links, and a life page with a travel photo gallery and hobbies (badminton, mahjong, Dota 2). It has a wide galaxy photo banner, a switcher for eight page colours, a portrait and contact block, and rounded glowing pill buttons for navigation. Similar to a simple GitHub Pages researcher website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,18 +48,33 @@ a:hover,a:focus-visible{color:var(--glow);text-shadow:-4px 2px 14px var(--glow)}
 .pal button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;background:var(--c)}
 .pal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--glow)}
 nav.main{margin-top:clamp(70px,14vw,200px)}
+.palbtn{display:none}
 @media (max-width:700px){
 .sky{min-height:0;background:linear-gradient(180deg,#0b0a0d 0,#0b0a0d 28vw,var(--bg) 46vw)}
-.sky::before{content:"";position:absolute;left:0;right:0;top:0;height:44vw;background:url(banner.jpg) center 52%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.top{position:relative;padding-top:calc(44vw + 4px)}
-.bar{justify-content:flex-start}
-nav.main{margin-top:14px}
+.sky::before{content:"";position:absolute;left:0;right:0;top:0;height:46vw;background:url(banner.jpg) center 52%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.top{position:relative;padding-top:calc(46vw - 22px);padding-left:0;padding-right:0}
+.bar{position:absolute;top:10px;right:12px;gap:8px;flex-wrap:nowrap;z-index:3}
+.lang{padding-top:0;gap:8px}
+.lang a{min-height:40px;padding:2px 12px;font-size:14px;border-width:2px;background:rgba(12,10,16,.6);color:#fff;box-shadow:none;backdrop-filter:blur(4px)}
+.lang a[aria-current=page]{display:none}
+.palbtn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--glow);background:rgba(12,10,16,.6);cursor:pointer;padding:0;backdrop-filter:blur(4px)}
+.palbtn span{width:22px;height:22px;border-radius:50%;background:conic-gradient(#121016 0 25%,#0f363c 0 40%,#eef5f8 0 55%,#e7f3f0 0 70%,#f1eff8 0 85%,#f6f1e8 0);border:1px solid rgba(255,255,255,.6)}
+.pal{display:none;position:absolute;top:48px;right:0;width:max-content;max-width:calc(100vw - 24px);padding:8px;border-radius:16px;background:rgba(12,10,16,.88)}
+.pal.open{display:flex}
+.pal>span{display:none}
+nav.main{margin-top:0;padding:0 max(4vw,16px)}
+nav.main ul{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:6px 2px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+nav.main ul::-webkit-scrollbar{display:none}
+nav.main a{min-height:40px;padding:2px 14px;font-size:15px;border-width:2px;box-shadow:0 0 8px 0 color-mix(in srgb,var(--glow) 55%,transparent)}
+nav.main li{flex:none}
+nav.main li:last-child{padding-right:28px}
 }
 </style>
 <div class="sky">
 <header class="top wrap">
   <div class="bar">
-    <div class="pal" role="group" aria-label="Page colour">
+    <button class="palbtn" id="palBtn" aria-label="Page colour" aria-expanded="false"><span></span></button>
+    <div class="pal" id="palPanel" role="group" aria-label="Page colour">
       <span><span lang="en">Colors</span><span lang="zh">配色</span></span>
       <button data-pal="galaxy" style="--c:#121016" title="Galaxy"></button>
       <button data-pal="night" style="--c:#0f1e2b" title="Deep night blue"></button>
@@ -425,6 +441,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
     pages.forEach(p => p.classList.toggle('on', p === target));
     navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + target.id ? 'page' : 'false'));
     const cur = navLinks.find(a => a.getAttribute('href') === '#' + target.id);
+    if (cur && window.innerWidth <= 700) { const ul = cur.closest('ul'); ul.scrollLeft = Math.max(0, cur.parentElement.offsetLeft - 16); }
     const label = cur ? cur.querySelector('[lang=' + root.dataset.lang + ']').textContent : '';
     document.title = titles[root.dataset.lang] + label;
   }
@@ -435,7 +452,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
     palBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.pal === p));
     try { localStorage.setItem('pal', p); } catch(e){}
   }
-  palBtns.forEach(b => b.addEventListener('click', () => setPal(b.dataset.pal)));
+  palBtns.forEach(b => b.addEventListener('click', () => { setPal(b.dataset.pal); palPanel.classList.remove('open'); }));
   let savedPal = 'galaxy';
   try { savedPal = localStorage.getItem('pal') || 'galaxy'; } catch(e){}
   setPal(savedPal);
@@ -450,6 +467,9 @@ footer{border-top:1px solid var(--rule);padding:22px 0 40px;color:var(--mute);fo
   document.getElementById('lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPh(cur - 1); if (e.key === 'ArrowRight') showPh(cur + 1); });
+  const palBtn = document.getElementById('palBtn'), palPanel = document.getElementById('palPanel');
+  palBtn.addEventListener('click', e => { e.stopPropagation(); const o = palPanel.classList.toggle('open'); palBtn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', e => { if (!palPanel.contains(e.target) && e.target !== palBtn) { palPanel.classList.remove('open'); palBtn.setAttribute('aria-expanded', 'false'); } });
   langLinks.forEach(a => a.addEventListener('click', e => { e.preventDefault(); setLang(a.dataset.set); }));
   window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
   let saved = 'en';
