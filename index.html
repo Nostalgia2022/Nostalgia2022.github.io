@@ -47,6 +47,13 @@ a:hover,a:focus-visible{color:var(--glow);text-shadow:-4px 2px 14px var(--glow)}
 .pal button{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.55);cursor:pointer;padding:0;background:var(--c)}
 .pal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px var(--glow)}
 nav.main{margin-top:clamp(70px,14vw,200px)}
+@media (max-width:700px){
+.sky{min-height:0;background:linear-gradient(180deg,#0b0a0d 0,#0b0a0d 28vw,var(--bg) 46vw)}
+.sky::before{content:"";position:absolute;left:0;right:0;top:0;height:44vw;background:url(banner.jpg) center 52%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.top{position:relative;padding-top:calc(44vw + 4px)}
+.bar{justify-content:flex-start}
+nav.main{margin-top:14px}
+}
 </style>
 <div class="sky">
 <header class="top wrap">
